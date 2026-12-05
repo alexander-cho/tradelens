@@ -413,3 +413,6 @@ src/Tradelens.Domain/Constants/CompanyMetrics/
 docs/receipts/
 docs/updates/
 docs/images/
+
+
+.DS_Store

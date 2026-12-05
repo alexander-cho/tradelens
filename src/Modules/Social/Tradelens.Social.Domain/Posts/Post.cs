@@ -5,6 +5,9 @@ namespace Tradelens.Social.Domain.Posts;
 
 public sealed class Post : Entity, IAggregateRoot
 {
+    // think about if these constants belong here
+    // if we want to change/increase the cashtags per post or minutes to delete
+    // depending on user subscription tier for example
     private const int MaxCashtagsPerPost = 5;
     private const int MinContentLength = 50;
     private const int MinutesToDelete = 5;
@@ -23,7 +26,7 @@ public sealed class Post : Entity, IAggregateRoot
 
     public string Content { get; private set; }
     public Sentiment? Sentiment { get; private set; }
-    public Status Status { get; private set; }
+    public Status? Status { get; private set; }
     public DateTime CreatedAt { get; init; }
     // more properties as needed
 
@@ -49,20 +52,21 @@ public sealed class Post : Entity, IAggregateRoot
     {
         if (string.IsNullOrWhiteSpace(content))
         {
-            return Result<Post>.Failure(PostErrors.EmptyContent);
+            // return Result<Post>.Failure(PostErrors.EmptyContent);
+            return PostErrors.EmptyContent;
         }
 
         if (cashtags?.Count > MaxCashtagsPerPost)
         {
-            return Result<Post>.Failure(PostErrors.MaxCashtagsPerPostLimitExceeded);
+            return PostErrors.MaxCashtagsPerPostLimitExceeded;
         }
 
         if (content.Length < MinContentLength)
         {
-            return Result<Post>.Failure(PostErrors.MinimumContentLengthNotMet);
+            return PostErrors.MinimumContentLengthNotMet;
         }
 
-        return Result<Post>.Success(new Post(parentPostId, cashtags, content, sentiment));
+        return new Post(parentPostId, cashtags, content, sentiment);
     }
 
     public Post Edit()

@@ -12,10 +12,9 @@ public class PostTests
             parentPostId: null,
             cashtags:
             [
-                new Cashtag("NVDA"), new Cashtag("AMD"), new Cashtag("MU"), new Cashtag("AMAT"), new Cashtag("INTC"),
-                new Cashtag("ARM")
+                new Cashtag("SOFI"), new Cashtag("HOOD"), new Cashtag("UPST"), new Cashtag("COIN"), new Cashtag("PYPL"), new Cashtag("AFRM")
             ],
-            content: "Quite bullish on memory and hardware thanks to demand from AI infrastructure buildout.",
+            content: "Quite bullish on financial services and lending thanks to increasing demand for personal and business loans.",
             sentiment: new Sentiment("Bullish")
         );
 
@@ -30,7 +29,7 @@ public class PostTests
             parentPostId: null,
             cashtags:
             [
-                new Cashtag("NVDA"), new Cashtag("AMD"), new Cashtag("MU"), new Cashtag("AMAT"), new Cashtag("INTC")
+                new Cashtag("SOFI"), new Cashtag("HOOD"), new Cashtag("UPST"), new Cashtag("COIN"), new Cashtag("AFRM")
             ],
             content: "going to zero",
             sentiment: new Sentiment("Bearish")
@@ -80,9 +79,9 @@ public class PostTests
     //         parentPostId: null,
     //         cashtags:
     //         [
-    //             new Cashtag("NVDA"), new Cashtag("AMD"), new Cashtag("MU"), new Cashtag("AMAT"), new Cashtag("INTC")
+    //             new Cashtag("SOFI"), new Cashtag("HOOD"), new Cashtag("UPST"), new Cashtag("COIN"), new Cashtag("AFRM")
     //         ],
-    //         content: "Quite bullish on memory and hardware thanks to demand from AI infrastructure buildout.",
+    //         content:"Quite bullish on financial services and lending thanks to increasing demand for personal and business loans.",
     //         sentiment: new Sentiment("Bullish")
     //     );
     // }
